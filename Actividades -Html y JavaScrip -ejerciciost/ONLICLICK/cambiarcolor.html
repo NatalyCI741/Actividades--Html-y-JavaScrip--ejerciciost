@@ -1,0 +1,16 @@
+<script>
+    var esRojo = true;
+    function alternarColor() {
+      var caja = document.getElementById("caja");
+
+      if (esRojo) {
+        caja.style.backgroundColor = "blue";  
+      } else {
+        caja.style.backgroundColor = "red";   
+      }
+      esRojo = !esRojo;
+    }
+  </script>
+
+  <div id="caja" style="width: 100px; height: 100px; background-color: red;"></div>
+  <button onclick="alternarColor()">Cambiar color</button>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contador de Tareas Completadas</title>
+    <style>
+        /* Estilos CSS */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f4f4f9;
+        }
+        h2 {
+            color: #333;
+        }
+        .formulario {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-top: 10px;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        button {
+            margin-top: 10px;
+            padding: 10px;
+            background-color: #4CAF50;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .tareas {
+            margin-top: 20px;
+        }
+        .tarea {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            background-color: #fff;
+        }
+        .tarea input[type="checkbox"] {
+            margin-right: 10px;
+        }
+        .contador {
+            font-size: 1.2em;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Lista de Tareas</h2>
+    <div class="formulario">
+        <form id="formularioTarea">
+            <label for="tarea">Nueva Tarea:</label>
+            <input type="text" id="tarea" placeholder="Ingresa una tarea" required>
+            <button type="button" onclick="agregarTarea()">Agregar Tarea</button>
+        </form>
+    </div>
+
+    <div class="tareas" id="listaTareas"></div>
+    <div class="contador" id="contadorCompletadas">Tareas Completadas: 0</div>
+
+    <script>
+    
+        document.addEventListener("DOMContentLoaded", function() {
+            cargarTareas();
+        });
+
+        function cargarTareas() {
+            const tareas = JSON.parse(localStorage.getItem("tareas")) || [];
+            tareas.forEach(tarea => mostrarTarea(tarea));
+            actualizarContador();
+        }
+
+        function agregarTarea() {
+            const tareaTexto = document.getElementById("tarea").value;
+
+            if (!tareaTexto) {
+                alert("Por favor, ingresa una tarea.");
+                return;
+            }
+
+            const tarea = { texto: tareaTexto, completada: false };
+
+            mostrarTarea(tarea);
+            guardarTarea(tarea);
+            actualizarContador();
+
+            document.getElementById("formularioTarea").reset();
+        }
+
+        function mostrarTarea(tarea) {
+            const { texto, completada } = tarea;
+
+            // Crear el contenedor de la tarea
+            const tareaDiv = document.createElement("div");
+            tareaDiv.className = "tarea";
+
+            const checkbox = document.createElement("input");
+            checkbox.type = "checkbox";
+            checkbox.checked = completada;
+            checkbox.addEventListener("change", () => marcarCompletada(tarea, checkbox.checked));
+
+            const textoTarea = document.createElement("span");
+            textoTarea.textContent = texto;
+
+            tareaDiv.appendChild(checkbox);
+            tareaDiv.appendChild(textoTarea);
+
+            document.getElementById("listaTareas").appendChild(tareaDiv);
+        }
+
+        function guardarTarea(tarea) {
+            const tareas = JSON.parse(localStorage.getItem("tareas")) || [];
+            tareas.push(tarea);
+            localStorage.setItem("tareas", JSON.stringify(tareas));
+        }
+
+        function marcarCompletada(tarea, completada) {
+            const tareas = JSON.parse(localStorage.getItem("tareas")) || [];
+            const tareaEncontrada = tareas.find(t => t.texto === tarea.texto);
+
+            if (tareaEncontrada) {
+                tareaEncontrada.completada = completada;
+                localStorage.setItem("tareas", JSON.stringify(tareas));
+            }
+            actualizarContador();
+        }
+
+        function actualizarContador() {
+            const tareas = JSON.parse(localStorage.getItem("tareas")) || [];
+            const completadas = tareas.filter(t => t.completada).length;
+            document.getElementById("contadorCompletadas").textContent = `Tareas Completadas: ${completadas}`;
+        }
+    </script>
+
+</body>
+</html>

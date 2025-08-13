@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Mostrar/Ocultar Texto</title>
+</head>
+<body>
+  <script>
+    function alternarTexto() {
+      var parrafo = document.getElementById("texto");
+      if (parrafo.style.display === "none") {
+        parrafo.style.display = "block";  // Mostrar el texto
+      } else {
+        parrafo.style.display = "none";   // Ocultar el texto
+      }
+    }
+  </script>
+
+  <p id="texto">Este es un párrafo que se puede ocultar y mostrar.</p>
+  <button onclick="alternarTexto()">Mostrar/Ocultar Texto</button>
+
+</body>
+</html>
+

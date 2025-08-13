@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario de Registro</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        .resultado {
+            margin-top: 20px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        .entrada {
+            margin-bottom: 10px;
+            padding: 5px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+    </style>  
+</head>
+<body>
+
+    <h2>Formulario de Registro</h2>
+    <form id="formulario">
+        <label for="nombre">Nombre:</label><br>
+        <input type="text" id="nombre" placeholder="Ingresa tu nombre" required><br><br>
+
+        <label for="correo">Correo electrónico:</label><br>
+        <input type="email" id="correo" placeholder="Ingresa tu correo" required><br><br>
+
+        <label for="descripcion">Descripción:</label><br>
+        <textarea id="descripcion" rows="4" placeholder="Escribe una breve descripción" required></textarea><br><br>
+
+        <button type="button" onclick="mostrarDatos()">Enviar</button>  
+    </form>
+
+    <div class="resultado" id="resultado"></div>  
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function() {
+            cargarDatos();
+        });
+
+        function cargarDatos() {
+            if (localStorage.getItem("entradas")) {
+                const entradas = JSON.parse(localStorage.getItem("entradas"));
+                entradas.forEach(function(entrada) {
+                    mostrarEntrada(entrada.nombre, entrada.correo, entrada.descripcion);
+                });
+            }
+        }
+
+        function mostrarDatos() {
+            const nombre = document.getElementById("nombre").value;
+            const correo = document.getElementById("correo").value;
+            const descripcion = document.getElementById("descripcion").value;
+
+            if (nombre === "" || correo === "" || descripcion === "") {
+                alert("Por favor, completa todos los campos.");
+                return;
+            }
+
+            mostrarEntrada(nombre, correo, descripcion);
+            guardarEntrada(nombre, correo, descripcion);
+            document.getElementById("formulario").reset();
+        }
+
+        function mostrarEntrada(nombre, correo, descripcion) {
+            const nuevaEntrada = document.createElement("div");
+            nuevaEntrada.className = "entrada";
+            nuevaEntrada.innerHTML = `<strong>Nombre:</strong> ${nombre}<br>
+                                      <strong>Correo:</strong> ${correo}<br>
+                                      <strong>Descripción:</strong> ${descripcion}`;
+            document.getElementById("resultado").appendChild(nuevaEntrada);
+        }
+
+        function guardarEntrada(nombre, correo, descripcion) {
+            const entradas = localStorage.getItem("entradas") ? JSON.parse(localStorage.getItem("entradas")) : [];
+            entradas.push({ nombre, correo, descripcion });
+            localStorage.setItem("entradas", JSON.stringify(entradas));
+        }
+    </script>  
+</body>
+</html>

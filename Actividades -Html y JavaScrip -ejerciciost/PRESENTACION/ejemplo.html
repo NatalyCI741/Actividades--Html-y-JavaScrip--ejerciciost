@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejemplo de Polimorfismo en Java</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/default.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h2>Ejecutar Simulación</h2>
+    <button class="button" onclick="runSimulation()">Ejecutar</button>
+    
+    <div class="output" id="output">
+        <h3>Salida:</h3>
+        <p>Aquí aparecerán los resultados.</p>
+    </div>
+
+    <button class="button" id="toggleCodeBtn" onclick="toggleCodeVisibility()">Ocultar Código Java</button>
+    
+    <div id="javaCode">
+        <h2>Código en Java</h2>
+        <pre>
+class Animal {
+    makeSound() {
+        return "El animal hace un sonido";
+    }
+}
+
+class Dog extends Animal {
+    makeSound() {
+        return "El perro dice: ¡Guau guau!";
+    }
+}
+
+class Cat extends Animal {
+    makeSound() {
+        return "El gato dice: ¡Miau miau!";
+    }
+}
+
+class Duck extends Animal {
+    makeSound() {
+        return "El pato dice: ¡Cuac cuac!";
+    }
+}
+
+// Simulación en el DOM
+const animals = [new Dog(), new Cat(), new Duck()];
+const results = animals.map(animal => animal.makeSound());
+console.log(results);
+        </pre>
+    </div>
+
+    <script>
+        class Animal {
+            makeSound() {
+                return "El animal hace un sonido";
+            }
+        }
+
+        class Dog extends Animal {
+            makeSound() {
+                return "El perro dice: ¡Guau guau!";
+            }
+        }
+
+        class Cat extends Animal {
+            makeSound() {
+                return "El gato dice: ¡Miau miau!";
+            }
+        }
+
+        class Duck extends Animal {
+            makeSound() {
+                return "El pato dice: ¡Cuac cuac!";
+            }
+        }
+
+        function runSimulation() {
+            // Crear una lista de objetos de diferentes tipos
+            const animals = [new Dog(), new Cat(), new Duck()];
+
+            // Generar los resultados llamando a makeSound()
+            const results = animals.map(animal => animal.makeSound());
+
+            // Mostrar los resultados en el DOM
+            const outputDiv = document.getElementById("output");
+            outputDiv.innerHTML = "<h3>Salida:</h3>";
+            results.forEach(result => {
+                const p = document.createElement("p");
+                p.textContent = result;
+                outputDiv.appendChild(p);
+            });
+        }
+
+        function toggleCodeVisibility() {
+            const javaCode = document.getElementById("javaCode");
+            const toggleBtn = document.getElementById("toggleCodeBtn");
+            
+            if (javaCode.style.display === "none") {
+                javaCode.style.display = "block";
+                toggleBtn.textContent = "Ocultar Código Java";
+            } else {
+                javaCode.style.display = "none";
+                toggleBtn.textContent = "Mostrar Código Java";
+            }
+        }
+    </script>
+    
+</body>
+</html>

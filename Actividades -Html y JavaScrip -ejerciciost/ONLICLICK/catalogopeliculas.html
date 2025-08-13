@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo de Películas</title>
+    <style>
+        /* Estilos CSS */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f4f4f9;
+        }
+        h2 {
+            color: #333;
+        }
+        .formulario {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-top: 10px;
+        }
+        input, textarea, select {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        button {
+            margin-top: 10px;
+            padding: 10px;
+            background-color: #4CAF50;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .catalogo {
+            margin-top: 20px;
+        }
+        .pelicula {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            background-color: #fff;
+            display: flex;
+            align-items: center;
+        }
+        .pelicula img {
+            width: 100px;
+            height: auto;
+            margin-right: 10px;
+            border-radius: 5px;
+        }
+        .pelicula h3 {
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Catálogo de Películas</h2>
+    <div class="formulario">
+        <form id="formularioPelicula">
+            <label for="titulo">Título:</label>
+            <input type="text" id="titulo" placeholder="Título de la película" required>
+
+            <label for="anio">Año de lanzamiento:</label>
+            <input type="number" id="anio" placeholder="Año de lanzamiento" required>
+
+            <label for="genero">Género:</label>
+            <select id="genero" required>
+                <option value="">Selecciona un género</option>
+                <option value="Acción">Acción</option>
+                <option value="Comedia">Comedia</option>
+                <option value="Drama">Drama</option>
+                <option value="Terror">Terror</option>
+                <option value="Ciencia Ficción">Ciencia Ficción</option>
+            </select>
+
+            <label for="descripcion">Descripción:</label>
+            <textarea id="descripcion" rows="3" placeholder="Breve descripción de la película" required></textarea>
+
+            <label for="imagen">URL de la Imagen:</label>
+            <input type="url" id="imagen" placeholder="URL de la imagen" required>
+
+            <button type="button" onclick="agregarPelicula()">Agregar Película</button>
+        </form>
+    </div>
+
+    <div class="catalogo" id="catalogo"></div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            cargarPeliculas();
+        });
+    
+        function cargarPeliculas() {
+            const peliculas = JSON.parse(localStorage.getItem("peliculas")) || [];
+            peliculas.forEach((pelicula, index) => mostrarPelicula(pelicula, index));
+        }
+    
+        function agregarPelicula() {
+            // Obtener los valores de los campos de entrada
+            const titulo = document.getElementById("titulo").value;
+            const anio = document.getElementById("anio").value;
+            const genero = document.getElementById("genero").value;
+            const descripcion = document.getElementById("descripcion").value;
+            const imagen = document.getElementById("imagen").value;
+    
+            // Validar campos
+            if (!titulo || !anio || !genero || !descripcion || !imagen) {
+                alert("Por favor, completa todos los campos.");
+                return;
+            }
+    
+            // Crear objeto de la película
+            const pelicula = { titulo, anio, genero, descripcion, imagen };
+    
+            // Mostrar la película en la página
+            const index = guardarPelicula(pelicula);
+            mostrarPelicula(pelicula, index);
+    
+            // Limpiar el formulario
+            document.getElementById("formularioPelicula").reset();
+        }
+    
+        function mostrarPelicula(pelicula, index) {
+            const { titulo, anio, genero, descripcion, imagen } = pelicula;
+    
+            // Crear el contenedor de la película
+            const peliculaDiv = document.createElement("div");
+            peliculaDiv.className = "pelicula";
+            peliculaDiv.dataset.index = index; // Asociar el índice para referencia
+            peliculaDiv.innerHTML = `
+                <img src="${imagen}" alt="${titulo}">
+                <div>
+                    <h3>${titulo}</h3>
+                    <p><strong>Año:</strong> ${anio}</p>
+                    <p><strong>Género:</strong> ${genero}</p>
+                    <p><strong>Descripción:</strong> ${descripcion}</p>
+                    <button onclick="eliminarPelicula(${index})">Eliminar</button>
+                </div>
+            `;
+    
+            // Agregar al catálogo
+            document.getElementById("catalogo").appendChild(peliculaDiv);
+        }
+    
+        function guardarPelicula(pelicula) {
+            const peliculas = JSON.parse(localStorage.getItem("peliculas")) || [];
+            peliculas.push(pelicula);
+            localStorage.setItem("peliculas", JSON.stringify(peliculas));
+            return peliculas.length - 1; // Retornar el índice de la nueva película
+        }
+    
+        function eliminarPelicula(index) {
+            // Eliminar la película del localStorage
+            const peliculas = JSON.parse(localStorage.getItem("peliculas")) || [];
+            peliculas.splice(index, 1); // Quitar el elemento por índice
+            localStorage.setItem("peliculas", JSON.stringify(peliculas));
+    
+            // Eliminar del DOM
+            const catalogo = document.getElementById("catalogo");
+            const peliculaDiv = catalogo.querySelector(`[data-index="${index}"]`);
+            if (peliculaDiv) {
+                catalogo.removeChild(peliculaDiv);
+            }
+    
+            // Recargar las películas para actualizar índices
+            catalogo.innerHTML = "";
+            cargarPeliculas();
+        }
+    </script>
+    
+</body>
+</html>

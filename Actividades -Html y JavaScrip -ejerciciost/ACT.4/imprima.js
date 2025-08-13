@@ -1,0 +1,4 @@
+//2.imprimir los numeros en impares
+for (let i = 1; i <= 15; i += 2) {
+    document.write(i + " - número impar<br>");
+    }

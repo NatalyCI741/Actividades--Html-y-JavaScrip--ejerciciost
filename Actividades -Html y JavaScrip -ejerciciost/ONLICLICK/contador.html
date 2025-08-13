@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Contador</title>
+</head>
+<body>
+  <script>
+    var contador = 0;
+    function aumentarContador() {
+      contador++;
+      document.getElementById("contador").innerHTML = "Contador: " + contador;
+    }
+  </script>
+  <p id="contador">Contador: 0</p>
+  <button onclick="aumentarContador()">Aumentar Contador</button>
+
+</body>
+</html>
